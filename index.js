@@ -20,10 +20,6 @@ app.get("/", function (req, res) {
 });
 
 app.post("/api/fileanalyse", upload.single("upfile"), function (req, res) {
-  if (!req.file) {
-    return res.json({ error: "No file uploaded" });
-  }
-
   res.json({
     name: req.file.originalname,
     type: req.file.mimetype,
