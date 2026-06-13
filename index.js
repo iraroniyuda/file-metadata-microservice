@@ -3,11 +3,12 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
+const path = require("path");
 
 const app = express();
 
 app.use(cors());
-app.use(express.static("public"));
+app.use("/public", express.static(path.join(process.cwd(), "public")));
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
